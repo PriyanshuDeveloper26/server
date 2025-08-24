@@ -44,8 +44,22 @@ const Sidebar = () => {
               )}
               {location.pathname === "/uploads" ? (
                 <Link className="flex cursor-text items-center gap-3 px-4 py-2 hover:bg-gray-800 hover:text-green-400 hover:shadow-md hover:shadow-green-400/20 rounded-md">
+                  <FaUserCircle className="text-lg" />
+                  <span>Manage Users</span>
+                </Link>
+              ) : (
+                <Link
+                  to="/uploads"
+                  className="flex items-center gap-3 px-4 py-2 hover:bg-gray-800 hover:text-green-400 hover:shadow-md hover:shadow-green-400/20 hover:-translate-y-0.5 transition-all duration-300  rounded-md"
+                >
+                  <FaUserCircle className="text-lg" />
+                  <span>Manage Users</span>
+                </Link>
+              )}
+              {location.pathname === "/uploads" ? (
+                <Link className="flex cursor-text items-center gap-3 px-4 py-2 hover:bg-gray-800 hover:text-green-400 hover:shadow-md hover:shadow-green-400/20 rounded-md">
                   <FaCloudUploadAlt className="text-lg" />
-                  <span>Upload File</span>
+                  <span>Manage Files</span>
                 </Link>
               ) : (
                 <Link
@@ -53,7 +67,7 @@ const Sidebar = () => {
                   className="flex items-center gap-3 px-4 py-2 hover:bg-gray-800 hover:text-green-400 hover:shadow-md hover:shadow-green-400/20 hover:-translate-y-0.5 transition-all duration-300  rounded-md"
                 >
                   <FaCloudUploadAlt className="text-lg" />
-                  <span>Manage Users</span>
+                  <span>Manage Files</span>
                 </Link>
               )}
               {location.pathname === "/uploads/total-files" ? (

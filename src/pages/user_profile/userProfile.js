@@ -21,7 +21,6 @@
 
 // export default UserProfile;
 
-
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
 
@@ -42,22 +41,26 @@ const UserProfile = () => {
     }
   };
 
-
-
   return (
     <div className="ml-[240px] mr-4 mt-4 min-h-screen flex items-center justify-center px-4">
       <div className="bg-white bg-opacity-10 backdrop-blur-md p-8 rounded-2xl shadow-lg max-w-md w-full">
-        <h2 className="text-2xl font-bold text-green-400 mb-6 text-center">User Profile</h2>
+        <h2 className="text-2xl font-bold text-green-400 mb-6 text-center">
+          User Profile
+        </h2>
 
         <div className="space-y-4 text-sm text-white">
           <div>
             <label className="block mb-1 text-gray-300">Current Username</label>
-            <div className="bg-gray-800 px-4 py-2 rounded-md border border-gray-600">{username}</div>
+            <div className="bg-gray-800 px-4 py-2 rounded-md border border-gray-600">
+              {username}
+            </div>
           </div>
 
           <div>
             <label className="block mb-1 text-gray-300">Password</label>
-            <div className="bg-gray-800 px-4 py-2 rounded-md border border-gray-600">{password}</div>
+            <div className="bg-gray-800 px-4 py-2 rounded-md border border-gray-600">
+              {password}
+            </div>
           </div>
 
           <div>
@@ -78,9 +81,10 @@ const UserProfile = () => {
             Update Username
           </button>
           {responsemessage && (
-            <p className="text-sm text-green-400 mt-2 text-center">{responsemessage}</p>
-          )
-          }
+            <p className="text-sm text-green-400 mt-2 text-center">
+              {responsemessage}
+            </p>
+          )}
         </div>
       </div>
     </div>

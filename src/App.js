@@ -16,7 +16,6 @@ import WelcomeBack from "./pages/utils/welcome_back_card/welcomeBack";
 import { FileProvider } from "./contexts/FileContext";
 import ApexChart from "./pages/dashboard/dummyChartData";
 
-
 function App() {
   const location = useLocation();
   return (

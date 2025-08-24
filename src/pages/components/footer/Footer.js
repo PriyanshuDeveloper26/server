@@ -9,7 +9,7 @@ import {
 
 const Footer = () => {
   return (
-    <footer className="static left-0 right-0 flex justify-between text-center py-6 text-sm text-gray-500 border-t border-gray-700 mr-4">
+    <footer className="fixed bottom-0 left-0 right-0 ml-4 mr-4 flex justify-between text-center py-6 text-sm text-gray-500 border-t border-gray-700">
       <p className="text-base font-normal font-times-new-roman">
         &copy; {new Date().getFullYear()} Excel Analytics Platform. All rights
         reserved.

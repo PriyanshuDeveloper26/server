@@ -20,6 +20,20 @@ const Charts = () => {
     fill: {
       opacity: 0.9,
     },
+    xaxis: {
+      labels: {
+        style: {
+          colors: "#ffffff",
+        },
+      },
+    },
+    yaxis: {
+      labels: {
+        style: {
+          colors: "#ffffff",
+        },
+      },
+    },
     tooltip: {
       theme: "dark",
     },
@@ -58,8 +72,10 @@ const Charts = () => {
             "Nov",
             "Dec",
           ],
-          style: {
-            fontFamily: "Poppins",
+          labels: {
+            style: {
+              colors: "#ffffff",
+            },
           },
         },
       },
@@ -71,6 +87,11 @@ const Charts = () => {
       options: {
         ...commonOptions,
         labels: ["Team A", "Team B", "Team C", "Team D", "Team E"],
+        legend: {
+          labels: {
+            colors: "#ffffff",
+          },
+        },
       },
     },
     {
@@ -86,6 +107,16 @@ const Charts = () => {
         ...commonOptions,
         xaxis: {
           categories: ["January", "February", "March", "April", "May", "June"],
+          labels: {
+            style: {
+              colors: "#ffffff",
+            },
+          },
+        },
+        legend: {
+          labels: {
+            colors: "#ffffff",
+          },
         },
       },
     },
@@ -96,6 +127,11 @@ const Charts = () => {
       options: {
         ...commonOptions,
         labels: ["Apple", "Mango", "Orange", "Watermelon", "Strawberry"],
+        legend: {
+          labels: {
+            colors: "#ffffff",
+          },
+        },
       },
     },
     {
@@ -115,6 +151,11 @@ const Charts = () => {
           "Peach",
           "Blueberry",
         ],
+        legend: {
+          labels: {
+            colors: "#ffffff",
+          },
+        },
       },
     },
   ];

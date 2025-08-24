@@ -12,12 +12,14 @@ import { FileContext } from "../../../contexts/FileContext";
 import * as XLSX from "xlsx";
 import Chart from "chart.js/auto";
 import zoomPlugin from "chartjs-plugin-zoom";
+import Footer from "../../components/footer/Footer";
 import { useNavigate } from "react-router-dom";
 
 Chart.register(zoomPlugin);
 
 const ChartGenerator = () => {
   const navigate = useNavigate();
+  const { recentUploads } = useContext(FileContext);
   const { fileData } = useContext(FileContext);
   const [columns, setColumns] = useState([]);
   const [xColumn, setXColumn] = useState("");
@@ -270,172 +272,191 @@ ${aiInsights}`;
 
       {/* Main Content */}
       {fileData ? (
-        <main className="flex-1 p-4 sm:ml-56">
-          <motion.h2
-            className="text-3xl font-bold mb-4 text-green-400"
-            initial={{ y: -10, opacity: 0 }}
-            animate={{ y: 0, opacity: 1 }}
-          >
-            Chart Generator
-          </motion.h2>
+        <div className="w-full h-full bg-blue-900/10 backdrop-blur-lg ml-[240px] mr-4 mt-4 mb-4 min-h-screen backdrop-blur-lg border border-gray-700 rounded-lg p-4">
+          <main className="flex-1 p-4">
+            <motion.h2
+              className="text-3xl font-bold mb-4 text-green-400"
+              initial={{ y: -10, opacity: 0 }}
+              animate={{ y: 0, opacity: 1 }}
+            >
+              Chart Generator
+            </motion.h2>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-            <select
-              value={xColumn}
-              onChange={(e) => setXColumn(e.target.value)}
-              className="bg-gray-800 p-2 rounded-md"
-            >
-              <option value="">X-Axis</option>
-              {columns.map((col, i) => (
-                <option key={i}>{col}</option>
-              ))}
-            </select>
-            <select
-              value={yColumn}
-              onChange={(e) => setYColumn(e.target.value)}
-              className="bg-gray-800 p-2 rounded-md"
-            >
-              <option value="">Y-Axis</option>
-              {columns.map((col, i) => (
-                <option key={i}>{col}</option>
-              ))}
-            </select>
-            <select
-              value={chartType}
-              onChange={(e) => setChartType(e.target.value)}
-              className="bg-gray-800 p-2 rounded-md"
-            >
-              <option value="bar">Bar</option>
-              <option value="line">Line</option>
-              <option value="pie">Pie</option>
-              <option value="radar">Radar</option>
-              <option value="doughnut">Doughnut</option>
-              <option value="polarArea">Polar Area</option>
-              <option value="3d-bar">3D Bar</option>
-              <option value="candlestick">Candlestick</option>
-            </select>
-          </div>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <select
+                value={xColumn}
+                onChange={(e) => setXColumn(e.target.value)}
+                className="bg-gray-800 p-2 rounded-md"
+              >
+                <option value="">X-Axis</option>
+                {columns.map((col, i) => (
+                  <option key={i}>{col}</option>
+                ))}
+              </select>
+              <select
+                value={yColumn}
+                onChange={(e) => setYColumn(e.target.value)}
+                className="bg-gray-800 p-2 rounded-md"
+              >
+                <option value="">Y-Axis</option>
+                {columns.map((col, i) => (
+                  <option key={i}>{col}</option>
+                ))}
+              </select>
+              <select
+                value={chartType}
+                onChange={(e) => setChartType(e.target.value)}
+                className="bg-gray-800 p-2 rounded-md"
+              >
+                <option value="bar">Bar</option>
+                <option value="line">Line</option>
+                <option value="pie">Pie</option>
+                <option value="radar">Radar</option>
+                <option value="doughnut">Doughnut</option>
+                <option value="polarArea">Polar Area</option>
+                <option value="3d-bar">3D Bar</option>
+                <option value="candlestick">Candlestick</option>
+              </select>
+            </div>
 
-          <div className="flex gap-4 mt-4 items-center flex-wrap">
-            <label>Color:</label>
-            <input
-              type="color"
-              value={colors}
-              onChange={(e) => setColors(e.target.value)}
-            />
-            <button
-              onClick={() => exportChart("pdf")}
-              className="bg-blue-600 px-4 py-2 rounded text-white"
-            >
-              Export PDF
-            </button>
-            <button
-              onClick={() => exportChart("jpg")}
-              className="bg-purple-600 px-4 py-2 rounded text-white"
-            >
-              Export JPG
-            </button>
-            <button
-              onClick={exportToExcel}
-              className="bg-yellow-600 px-4 py-2 rounded text-white"
-            >
-              Export Excel
-            </button>
-          </div>
-
-          <div
-            id="chart-preview"
-            className="h-[500px] mt-4 bg-blue-200 p-4 rounded-lg"
-          >
-            {renderChart()}
-          </div>
-
-          {fileData && (
-            <div className="mt-10 bg-gray-800 p-4 rounded-lg max-h-[450px] overflow-auto">
-              <h3 className="text-lg text-green-300 mb-2">📑 Data Preview</h3>
-              <div className="overflow-auto max-h-60">
-                <table className="w-full text-xs text-left">
-                  <thead className="bg-gray-700">
-                    <tr>
-                      {columns.map((col, i) => (
-                        <th key={i} className="px-2 py-1">
-                          {col}
-                        </th>
-                      ))}
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {fileData.slice(0, 10).map((row, i) => (
-                      <tr key={i} className="border-b border-gray-600">
-                        {columns.map((col, j) => (
-                          <td key={j} className="px-2 py-1">
-                            {row[col]}
-                          </td>
-                        ))}
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
+            <div className="flex justify-between items-center">
+              <div className="flex gap-4 mt-4 items-center flex-wrap">
+                <label>Color:</label>
+                <input
+                  type="color"
+                  value={colors}
+                  onChange={(e) => setColors(e.target.value)}
+                />
+                <button
+                  onClick={() => exportChart("pdf")}
+                  className="bg-blue-600 px-4 py-2 rounded text-white"
+                >
+                  Export PDF
+                </button>
+                <button
+                  onClick={() => exportChart("jpg")}
+                  className="bg-purple-600 px-4 py-2 rounded text-white"
+                >
+                  Export JPG
+                </button>
+                <button
+                  onClick={exportToExcel}
+                  className="bg-yellow-600 px-4 py-2 rounded text-white"
+                >
+                  Export Excel
+                </button>
+              </div>
+              <div className="mt-4">
+                <button
+                  onClick={() => navigate("/uploads")}
+                  className="bg-green-600 px-4 py-2 rounded text-white"
+                >
+                  Upload more files
+                </button>
               </div>
             </div>
-          )}
 
-          <div className="mt-6 h-auto grid grid-cols-1 md:grid-cols-3 gap-4">
-            <motion.div
-              whileHover={{ scale: 1.05 }}
-              className="bg-gray-800 p-4 rounded-lg shadow-md"
+            <div
+              id="chart-preview"
+              className="h-[500px] mt-4 bg-blue-200 p-4 rounded-lg"
             >
-              <h4 className="text-md text-blue-300">📊 Recent Chart Views:</h4>
-              <ul className="list-disc list-inside text-sm text-gray-300">
-                {recentViews.map((v, i) => (
-                  <li key={i}>{v}</li>
-                ))}
-              </ul>
-            </motion.div>
+              {renderChart()}
+            </div>
 
-            <motion.div
-              whileHover={{ scale: 1.05 }}
-              className="bg-gray-800 p-4 rounded-lg shadow-md"
-            >
-              <h4 className="text-md text-yellow-300">🕓 Upload History</h4>
-              <ul className="text-sm text-gray-300">
-                <li>File1.xlsx — 21 June 2025</li>
-                <li>Sales_2024.xlsx — 20 June 2025</li>
-                <li>Client_Reports.xlsx — 19 June 2025</li>
-              </ul>
-            </motion.div>
-
-            <motion.div
-              whileHover={{ scale: 1.05 }}
-              className="bg-gray-800 p-4 rounded-lg shadow-md"
-            >
-              <h4 className="text-md text-green-300">🤖 AI Chart Insights</h4>
-              <div className="text-sm text-gray-300">
-                {aiInsights ||
-                  'Click "Generate AI Insights" to get smart insights from your data'}
+            {fileData && (
+              <div className="mt-10 bg-gray-800 p-4 rounded-lg max-h-[450px] overflow-auto">
+                <h3 className="text-lg text-green-300 mb-2">📑 Data Preview</h3>
+                <div className="overflow-auto max-h-60">
+                  <table className="w-full text-xs text-left">
+                    <thead className="bg-gray-700">
+                      <tr>
+                        {columns.map((col, i) => (
+                          <th key={i} className="px-2 py-1">
+                            {col}
+                          </th>
+                        ))}
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {fileData.slice(0, 10).map((row, i) => (
+                        <tr key={i} className="border-b border-gray-600">
+                          {columns.map((col, j) => (
+                            <td key={j} className="px-2 py-1">
+                              {row[col]}
+                            </td>
+                          ))}
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
               </div>
-              <button
-                onClick={generateAIInsights}
-                className="bg-blue-400 mt-5 mr-2 px-4 py-2 shadow-md shadow-blue-400/30 rounded text-black hover:bg-blue-500"
-              >
-                {isGeneratingInsights ? "Generating..." : aiInsights ? "🌀 Regenerate Insights" : "✨ Generate AI Insights"}
-              </button>
-              {aiInsights && (
-                <button
-                  onClick={exportToText}
-                  className="bg-green-400 mt-5 px-4 py-2 shadow-md shadow-green-400/30 rounded text-black hover:bg-green-500"
-                >
-                  Download Insights
-                </button>
-              )}
-            </motion.div>
-          </div>
+            )}
 
-          <footer className="mt-12 py-6 text-center text-sm text-gray-500 border-t border-gray-700">
-            © {new Date().getFullYear()} InsightCraft · Empowering Insights with
-            Data
-          </footer>
-        </main>
+            <div className="mt-6 mb-20 h-auto grid grid-cols-1 md:grid-cols-3 gap-4">
+              <motion.div
+                whileHover={{ scale: 1.05 }}
+                className="bg-gray-800 p-4 rounded-lg shadow-md"
+              >
+                <h4 className="text-md text-blue-300">
+                  📊 Recent Chart Views:
+                </h4>
+                <ul className="list-disc list-inside text-sm text-gray-300">
+                  {recentViews.map((v, i) => (
+                    <li key={i}>{v}</li>
+                  ))}
+                </ul>
+              </motion.div>
+
+              <motion.div
+                whileHover={{ scale: 1.05 }}
+                className="bg-gray-800 p-4 rounded-lg shadow-md"
+              >
+                <h4 className="text-md text-yellow-300">🕓 Upload History</h4>
+                <ul className="text-sm text-gray-300">
+                  {recentUploads.map((upload, index) => (
+                    <li key={index}>
+                      {upload.name} —{" "}
+                      {new Date(upload.date).toLocaleString().split("T")[0]}
+                    </li>
+                  ))}
+                </ul>
+              </motion.div>
+
+              <motion.div
+                whileHover={{ scale: 1.05 }}
+                className="bg-gray-800 p-4 rounded-lg shadow-md"
+              >
+                <h4 className="text-md text-green-300">🤖 AI Chart Insights</h4>
+                <div className="text-sm text-gray-300">
+                  {aiInsights ||
+                    'Click "Generate AI Insights" to get smart insights from your data'}
+                </div>
+                <button
+                  onClick={generateAIInsights}
+                  className="bg-blue-400 mt-5 mr-2 px-2 py-2 shadow-md shadow-blue-400/30 rounded text-sm text-black hover:bg-blue-500"
+                >
+                  {isGeneratingInsights
+                    ? "Generating..."
+                    : aiInsights
+                    ? "🌀 Regenerate Insights"
+                    : "✨ Generate AI Insights"}
+                </button>
+                {aiInsights && (
+                  <button
+                    onClick={exportToText}
+                    className="bg-green-400 mt-5 px-2 py-2 shadow-md shadow-green-400/30 rounded text-sm text-black hover:bg-green-500"
+                  >
+                    Download Insights
+                  </button>
+                )}
+              </motion.div>
+            </div>
+
+            {/* Footer */}
+            <Footer />
+          </main>
+        </div>
       ) : (
         <div className="flex flex-col ml-[240px] mt-10 h-fit bg-gray-800 p-4 rounded-lg">
           <p className="text-red-400"> ⚠️ Upload a file to generate a chart</p>

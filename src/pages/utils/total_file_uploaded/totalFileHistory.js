@@ -5,7 +5,7 @@ import React, { useEffect, useState } from "react";
 // import { List, ListItem, ListItemText, Button } from "@mui/material";
 // import Footer from "../../components/footer/Footer";
 import { motion } from "framer-motion";
-import { Link } from "react-router-dom";
+import Footer from "../../components/footer/Footer";
 const TotalFileHistory = () => {
   // const [limit, setLimit] = useState(2);
   const [files, setFiles] = useState([]);
@@ -21,7 +21,9 @@ const TotalFileHistory = () => {
   // const navigate = useNavigate();
 
   return (
-    <div className="ml-[240px] mr-[15px] mt-[15px] text-center space-y-4">
+    <div className="flex min-h-screen bg-gray-900 text-white">
+    <div className="w-full h-full bg-blue-900/10 ml-[240px] mr-4 mt-4 mb-4 min-h-screen backdrop-blur-lg border border-gray-700 rounded-lg p-4">
+    <div className="mr-[15px] mt-[15px] text-center space-y-4">
       <motion.h2
         className="text-3xl font-bold mb-4 text-green-400"
         initial={{ opacity: 0, y: -10 }}
@@ -30,7 +32,7 @@ const TotalFileHistory = () => {
       >
         View Total Files
       </motion.h2>
-      <div className="overflow-auto !p-5 max-h-100">
+      <div className="overflow-auto !p-5 max-h-[80vh]">
         <table
           className="w-[80%] text-left bg-white/10 backdrop-blur-sm shadow-sm p-5"
           align="center"
@@ -80,12 +82,19 @@ const TotalFileHistory = () => {
         </table>
       </div>
       {/* Footer */}
-      <footer className="fixed bottom-0 left-0 right-0 ml-[240px] mr-[15px] text-center py-6 text-sm text-gray-500 border-t border-gray-700 mt-10">
-          © {new Date().getFullYear()} Excel Analytics Platform · Uploads made smarter ·{" "}
-          <Link to="/dashboard" className="text-green-400 hover:underline">
-            Back to Dashboard
-          </Link>
-        </footer>
+      <Footer/>
+    </div>
+    {/* <div className="grid grid-cols-2 gap-4" align="center">
+      <div className="flex flex-col items-center bg-green-700 p-5">
+        <h2 className="text-3xl font-bold text-white">Total Files</h2>
+        <p className="text-3xl font-bold text-white">{files.length}</p>
+      </div>
+      <div className="flex flex-col items-center bg-green-700 p-5">
+        <h2 className="text-3xl font-bold text-white">Total Size</h2>
+        <p className="text-3xl font-bold text-white">{files.reduce((total, file) => total + file.size, 0) / 1024 / 1024} MB</p>
+      </div>
+    </div> */}
+    </div>
     </div>
   );
 };

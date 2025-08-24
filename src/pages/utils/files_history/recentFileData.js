@@ -57,8 +57,6 @@ const RecentFileData = () => {
                     : "other") +
                   " - " +
                   file.uploadDate.toLocaleString().split("T")[0] +
-                  " - " + 
-                  localStorage.getItem("name") +
                   " - " +
                   (file.size / 1024 / 1024 > 1
                     ? (file.size / 1024 / 1024).toFixed(2) + " MB"
@@ -66,19 +64,17 @@ const RecentFileData = () => {
                 }
               />
               <Button
-                variant="outlined"
-                color="error"
                 onClick={() => handleDelete(file._id)}
-                className="!ml-4 hover:shadow-lg hover:shadow-white/10 transform hover:-translate-y-0.5 transition-all duration-300"
+                className="!ml-4 !text-red-500 rounded-lg hover:bg-[#1e293b] hover:text-white hover:shadow-lg hover:shadow-white/10 transform hover:-translate-y-0.5 transition-all duration-300"
               >
-                Delete
+                ⛔ Delete
               </Button>
             </ListItem>
           ))}
         </List>
       </motion.div>
       {files.length === 0 && (
-        <p className="text-sm text-gray-100">No recent files found</p>
+        <p className="text-sm text-gray-100">No files found</p>
       )}
       {files.length > limit ? (
         <button
